@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTC Reset Countdown</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            /* Alineado a la derecha en desktop */
+            justify-content: flex-end; 
+            align-items: center;
+            background-image: url('https://lh3.googleusercontent.com/rd-d/ALs6j_FQ_sBOj9_PrMVY0YM2E4mKDWGdp0o9Ghjvb4h_0oG8NSuPwGzv5au6lAlYDCDROc07xTVy3m2eL9uAOOTHPgJomstPOYcmEuB2A8oLR9VP0D_loxOhQKvKdKHBth3XlJNkd10ir4-EHivxdPKPE3f-wTeVdRCkqkNqG72IUmEL9LWoZvOvYHcVXHPjzbEqviOg0tccIEJKLOIhDlqD9-fso8ZXEpibRMUlL1iNcUUV_8uGj1CIhDTjsfKqssCjeE-SGgA6G4u8IzNwClQNXAsrz2znVDXvV8daitc_IOujCiU_FCK49to-i8r6guqDRMjgIBTkqT0rUTY5xzu2af66QFtOPxxSOHHESt12u4xFVC5uTxYWzeygRcSRmOdtaBvGkERcAdfs56MXAXyoENHsZLosKBcpFuD1Kj5TNmgGM6XzVIC8NUEJmMQjW5oS_C8DzevXarEoMGRZ7t88_DlONFr5zVbDYhqKyXsg_8UkmY6CdZH1qXFhYYN97NLbYMm_SzWT9zxb5oD-MYsPYow15C-cOxbUAP8bnfs0TiE8l72pudrMmudpskBCZv6C1Or_yR89CN2bvROhgV6kefkSrsc_MkgIyV4TcDnBkXwFr2pjyRZznOgIoQPWYfCjbtNN_xXY7lAFhcN_Gs626TDtMfCQ0CqmRaFRGDeqDzks_J7Xlplb4TEkB4v_LeokVa0qDBVhXS2w2RS1mUXxcI9giG8E12nNo40vo6w6ajtm2m2YDIdViyIJt2oE-5ZtoIaB7-OdppOVXOWlf2Sh4oVJjf5yBIDCI-S7KA2lfZGDX0PoeSbIdozmAQFWNE5PKGLF8CbqE3G7lFvm_6GuRYR7-iHtk-ArY3STmkxdLGOFZ-Fa9gRfvCcjNBN7V3FoOiKPMY3kb-bkj6W0KQao1XJvaOiaxDAmd-XyxIy99CHFb8ve-7JOUIp2EgfnJY9TjGXuifVmUg2x_uuEeCgPrVPLYxaivGgs9tRP0IZcQw7IUKZptGYV8yb5fLYzCAHvTHHbGoHpiypa0EWaXHeTIeXEHYeb5w-3swKt9OKtsuRSVgRrjeIREqUhrIyMF4TBnvIAAcImcCqCj6Wel1aJoIj5s796BUFEReMAuABl5FrFTjoBVYujVrOHJRCNoSOT3ZnCnJjTM6vRr9RzSI0-VtAZdeXIemHbrOv4BEBZu7yw7_c4KK-qKOpzvNGc4r7OVg6mB3wUiVU7kUcOkOZyKZ0dszMZ0VRZ6fw8ciXLU9WgJbjVA2hYva6QOJ9iyi53elN_1_whNAlF9l6fiP5v-kEk7SXuRLbc5J3CaG1RsxzuE5sVEWi0yiKAmhGg0LlK-43RpynN25VNUS6qBl4rkYb06xUMvDWGNCK9ZsFQSvT3GhZAtWCFw5Of5TqtYhZOoVZTjTzZCE1kaGKmyXIJkI0XVhsoL9Hl2RAGLSQE7yNG37xBT6pfTkykIYN4rkbHu_X1Y0aNq0I4=w2560-h1220?auditContext=forDisplay');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #000000;
+            padding: 40px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(139, 163, 163, 0.1);
+            backdrop-filter: blur(1px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            /* Margen derecho para separarlo del borde */
+            margin-right: 15%; 
+        }
+        
+        h1 { 
+            font-size: 2.2em; 
+            margin-bottom: 20px; 
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+            letter-spacing: -0.5px;
+        }
+        
+        .location-info { 
+            font-size: 1.1em; 
+            margin-bottom: 30px; 
+            color: #1a1a1a;
+            line-height: 1.4;
+        }
+        
+        .countdown {
+            font-size: 4em; 
+            font-weight: bold; 
+            margin: 30px 0;
+            font-family: 'Courier New', Courier, monospace;
+            color: #fff;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+            letter-spacing: 2px;
+        }
+        
+        .reset-time {
+            font-size: 1.2em; 
+            margin-top: 25px; 
+            padding: 20px;
+            /* background: rgba(255, 255, 255, 0.4); */
+            border-radius: 12px;
+            color: #000;
+            line-height: 1.5;
+        }
+        
+        .loading { 
+            font-size: 1.5em; 
+            animation: pulse 1.5s infinite; 
+            color: #000;
+        }
+        
+        @keyframes pulse { 
+            0%, 100% { opacity: 1; } 
+            50% { opacity: 0.4; } 
+        }
+        
+        .error { 
+            color: #d32f2f; 
+            font-size: 1.2em; 
+            font-weight: bold;
+        }
+
+        /* Responsive: Centrado en móviles */
+        @media (max-width: 768px) {
+            body {
+                justify-content: center;
+                padding: 20px;
+            }
+            
+            .container {
+                margin-right: 0;
+                padding: 30px 20px;
+                width: 95%;
+            }
+            
+            h1 { font-size: 1.8em; }
+            .countdown { font-size: 3em; }
+            .reset-time { font-size: 1em; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>NEXT TOWER RESET</h1>
+        <div id="content"><div class="loading">Detecting location...</div></div>
+    </div>
+
+    <script>
+        function formatTime(ms) {
+            if (ms < 0) ms = 0;
+            const h = Math.floor(ms / 3600000);
+            const m = Math.floor((ms % 3600000) / 60000);
+            const s = Math.floor((ms % 60000) / 1000);
+            return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+        }
+
+        // Lógica simplificada y precisa para UTC 00:00
+        function getNextUTCMidnight() {
+            const now = new Date();
+            // Crea una fecha para mañana a las 00:00:00 UTC exacto
+            const nextMidnight = new Date(Date.UTC(
+                now.getUTCFullYear(), 
+                now.getUTCMonth(), 
+                now.getUTCDate() + 1, 
+                0, 0, 0, 0
+            ));
+            return nextMidnight;
+        }
+
+        function getUserTimezone() {
+            try { return Intl.DateTimeFormat().resolvedOptions().timeZone; }
+            catch(e) { return null; }
+        }
+
+        function formatInLocalTime(date, tz) {
+            try {
+                return date.toLocaleString('en-US', {
+                    timeZone: tz, hour:'2-digit', minute:'2-digit',
+                    second:'2-digit', hour12: false
+                });
+            } catch(e) {
+                return date.toLocaleString('en-US', {
+                    hour:'2-digit', minute:'2-digit', second:'2-digit', hour12: false
+                });
+            }
+        }
+
+        function init() {
+            const content = document.getElementById('content');
+            const tz = getUserTimezone();
+            
+            if (!tz) {
+                content.innerHTML = '<div class="error">Could not detect your timezone</div>';
+                return;
+            }
+            
+            let locName = tz;
+            try {
+                const p = tz.split('/');
+                if (p.length > 1) locName = `${p[p.length-1]}, ${p[0]}`;
+            } catch(e) {}
+
+            const nextReset = getNextUTCMidnight();
+            const resetLocal = formatInLocalTime(nextReset, tz);
+
+            content.innerHTML = `
+                <div class="location-info">
+                    📍 Timezone: <strong>${tz}</strong><br><small>${locName}</small>
+                </div>
+                <div class="countdown" id="countdown">Calculating...</div>
+                <div class="reset-time">
+                    Next Tower reset (UTC 	00:00) occurs at:<br>
+                    <strong>${resetLocal}</strong> (local time)
+                </div>`;
+
+            function update() {
+                const diff = getNextUTCMidnight() - new Date();
+                const el = document.getElementById('countdown');
+                if (el) el.textContent = formatTime(diff);
+            }
+            
+            update();
+            setInterval(update, 1000);
+        }
+        
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
